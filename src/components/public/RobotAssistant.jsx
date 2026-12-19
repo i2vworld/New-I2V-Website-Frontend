@@ -171,14 +171,18 @@ export function RobotAssistantArt({ className = 'robot-assistant__art' }) {
 /**
  * Floating robot chat assistant.
  *
- * `onOpen` is the integration point for the future chatbox. When it returns
- * `false`, the built-in "coming soon" acknowledgement is skipped.
+ * `onOpen` is the integration point for the chatbox. When it returns `false`,
+ * the built-in "coming soon" acknowledgement is skipped.
+ *
+ * Optional `isOpen`, `controlsId`, and `buttonRef` props let a parent disclose
+ * the chat panel accessibly without changing the launcher's default behavior.
  */
-export function RobotAssistant({ onOpen }) {
+export function RobotAssistant({ onOpen, isOpen, controlsId, buttonRef }) {
   const [notifying, setNotifying] = useState(false)
   const timerRef = useRef(0)
   const uid = useId().replace(/:/g, '')
   const bubbleId = `robot-bubble-${uid}`
+  const hasDisclosure = typeof isOpen === 'boolean' && Boolean(controlsId)
 
   useEffect(() => () => window.clearTimeout(timerRef.current), [])
 
@@ -205,12 +209,15 @@ export function RobotAssistant({ onOpen }) {
       </span>
 
       <button
+        ref={buttonRef}
         type="button"
         className="robot-assistant__button"
         onClick={handleClick}
-        aria-label="Open the i2v AI assistant"
-        aria-describedby={bubbleId}
-        title="i2v AI assistant"
+        aria-label={isOpen ? 'Close the i2v AI assistant' : 'Open the i2v AI assistant'}
+        aria-expanded={hasDisclosure ? isOpen : undefined}
+        aria-controls={hasDisclosure ? controlsId : undefined}
+        aria-describedby={isOpen ? undefined : bubbleId}
+        title={isOpen ? 'Close i2v AI assistant' : 'i2v AI assistant'}
       >
         <span className="robot-assistant__float">
           <span className="robot-assistant__glow" aria-hidden="true" />

@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AppErrorBoundary } from '../components/AppErrorBoundary'
+import { ChatWidget } from '../components/chatbot/ChatWidget'
 import { NetworkStatusBanner } from '../components/ui'
 import { RobotAssistant } from '../components/public/RobotAssistant'
 import { SiteFooter } from '../components/public/SiteFooter'
@@ -20,11 +21,22 @@ function ScrollManager() {
   return null
 }
 
-// Reserved integration point for the future i2v chatbox.
-function openAssistant() {}
-
 export default function CorporateLayout() {
   const { pathname } = useLocation()
+  const [chatOpen, setChatOpen] = useState(false)
+  const launcherRef = useRef(null)
+
+  const handleAssistantToggle = () => {
+    setChatOpen((isOpen) => !isOpen)
+    return false
+  }
+
+  const handleAssistantClose = () => {
+    setChatOpen(false)
+    window.requestAnimationFrame(() => {
+      launcherRef.current?.focus({ preventScroll: true })
+    })
+  }
 
   return (
     <div className="ph-site">
@@ -43,7 +55,13 @@ export default function CorporateLayout() {
       </main>
 
       <SiteFooter />
-      <RobotAssistant onOpen={openAssistant} />
+      <RobotAssistant
+        onOpen={handleAssistantToggle}
+        isOpen={chatOpen}
+        controlsId="i2v-chat-panel"
+        buttonRef={launcherRef}
+      />
+      <ChatWidget open={chatOpen} onClose={handleAssistantClose} />
     </div>
   )
 }
