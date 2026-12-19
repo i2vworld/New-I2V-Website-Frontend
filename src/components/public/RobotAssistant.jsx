@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId } from 'react'
 import './RobotAssistant.css'
 
 /**
@@ -169,55 +169,29 @@ export function RobotAssistantArt({ className = 'robot-assistant__art' }) {
 }
 
 /**
- * Floating robot chat assistant.
+ * Floating robot chat assistant launcher.
  *
- * `onOpen` is the integration point for the chatbox. When it returns `false`,
- * the built-in "coming soon" acknowledgement is skipped.
- *
- * Optional `isOpen`, `controlsId`, and `buttonRef` props let a parent disclose
- * the chat panel accessibly without changing the launcher's default behavior.
+ * `onOpen` is the integration point for the chatbox. Optional `isOpen`,
+ * `controlsId`, and `buttonRef` props let a parent disclose the chat panel
+ * accessibly without changing the launcher's default behavior.
  */
 export function RobotAssistant({ onOpen, isOpen, controlsId, buttonRef }) {
-  const [notifying, setNotifying] = useState(false)
-  const timerRef = useRef(0)
-  const uid = useId().replace(/:/g, '')
-  const bubbleId = `robot-bubble-${uid}`
   const hasDisclosure = typeof isOpen === 'boolean' && Boolean(controlsId)
 
-  useEffect(() => () => window.clearTimeout(timerRef.current), [])
-
   const handleClick = (event) => {
-    const handled = typeof onOpen === 'function' ? onOpen(event) : undefined
-
-    if (handled === false) {
-      return
-    }
-
-    setNotifying(true)
-    window.clearTimeout(timerRef.current)
-    timerRef.current = window.setTimeout(() => setNotifying(false), 3200)
-
-    if (event.detail > 0) {
-      event.currentTarget.blur()
-    }
+    onOpen?.(event)
   }
 
   return (
-    <div className={`robot-assistant${notifying ? ' is-notifying' : ''}`}>
-      <span className="robot-assistant__bubble" id={bubbleId} role="status" aria-live="polite" aria-atomic="true">
-        {notifying ? "I'm available! Live chat is coming soon." : 'Hi! How can I help you?'}
-      </span>
-
+    <div className="robot-assistant">
       <button
         ref={buttonRef}
         type="button"
         className="robot-assistant__button"
         onClick={handleClick}
-        aria-label={isOpen ? 'Close the i2v AI assistant' : 'Open the i2v AI assistant'}
+        aria-label={isOpen ? 'Close I2V AI assistent' : 'Open I2V AI assistent'}
         aria-expanded={hasDisclosure ? isOpen : undefined}
         aria-controls={hasDisclosure ? controlsId : undefined}
-        aria-describedby={isOpen ? undefined : bubbleId}
-        title={isOpen ? 'Close i2v AI assistant' : 'i2v AI assistant'}
       >
         <span className="robot-assistant__float">
           <span className="robot-assistant__glow" aria-hidden="true" />

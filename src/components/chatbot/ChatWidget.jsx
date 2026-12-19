@@ -292,7 +292,7 @@ export function ChatWidget({ open = false, onClose }) {
               aria-hidden="true"
             />
             <h2 id={titleId} className="i2v-chat__title">
-              I2V Website Assistant
+              I2V AI assistent
             </h2>
           </div>
           <p className="i2v-chat__subtitle">
