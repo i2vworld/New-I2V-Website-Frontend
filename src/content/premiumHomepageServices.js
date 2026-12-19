@@ -1,0 +1,8 @@
+export default [
+  ['01','Go-To-Market Strategy','Translate market opportunity into a focused, executable growth plan.','Portfolio, product and positioning strategy • Market segmentation and crop-cluster prioritisation • Pricing and value proposition • Channel strategy, engagement and loyalty • Launch planning and performance measures'],
+  ['02','Digital Transformation','Design practical digital systems around the decisions teams need to make.','Process re-engineering and solution architecture • Sales-force automation and field tracking • Dashboards, analytics and review systems • Project and change management • Drones, remote sensing and IoT integration'],
+  ['03','Staffing & Managed Field Services','Deploy the right people, in the right markets, with the right support and governance.','Structured recruitment • Field-force deployment • Retention and employee support • Payroll and statutory compliance • Performance tracking'],
+  ['04','Capability Building','Build confident field teams with technical, commercial and customer skills.','Fieldwork excellence • Agronomy and crop sciences • Commercial excellence • Communication and prioritisation • Technology adoption'],
+  ['05','ATL, BTL & Farmer Engagement','Create integrated campaigns that convert strategy into reach, engagement and action.','Campaign design • Multi-channel activation • Retailer, distributor and farmer programmes • Physical + digital amplification • Measurement and course correction'],
+  ['06','Drone-Enabled Agricultural Services','Extend precision, speed and coverage through integrated drone operations.','Crop-protection spraying • Fertiliser spreading • Scouting and crop-health monitoring • Precision nutrient delivery • Integrated mobile systems']
+];

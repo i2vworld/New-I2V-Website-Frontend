@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Compact 3D drone startup loader — light premium theme
+   ========================================================================== */
+
+.i2v-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 55% at 50% 40%, #ffffff 0%, #f4f6f8 52%, #e8ecef 100%);
+  color: #24292d;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.48s ease,
+    visibility 0.48s ease;
+}
+
+.i2v-loader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.i2v-loader__ambient {
+  position: absolute;
+  width: min(54vw, 540px);
+  height: min(54vw, 540px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(215, 25, 32, 0.1) 0%,
+    rgba(168, 178, 186, 0.12) 46%,
+    transparent 72%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  animation: i2v-loader-breathe 4.4s ease-in-out infinite;
+}
+
+.i2v-loader__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(23, 25, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 25, 27, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.6;
+  mask-image: radial-gradient(55% 55% at 50% 46%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    55% 55% at 50% 46%,
+    #000 0%,
+    transparent 78%
+  );
+}
+
+.i2v-loader__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  animation: i2v-loader-stage 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.i2v-loader__drone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 6.8vw, 90px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.i2v-loader__drone::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 1%;
+  width: 70%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(23, 25, 27, 0.16) 0%,
+    rgba(23, 25, 27, 0.05) 55%,
+    transparent 78%
+  );
+  filter: blur(4px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.i2v-loader__drone canvas {
+  position: relative;
+  z-index: 1;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+
+.i2v-loader__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4a3d;
+  box-shadow:
+    0 0 10px rgba(255, 74, 61, 0.8),
+    0 0 24px rgba(215, 25, 32, 0.4);
+  animation: i2v-loader-dot 1s ease-in-out infinite;
+}
+
+.i2v-loader__text {
+  margin: 0;
+  color: #353b40;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.i2v-loader__progress {
+  position: relative;
+  display: block;
+  width: 136px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #d7dce1;
+}
+
+.i2v-loader__progress > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 45%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #d71920 42%,
+    #ff5a60 72%,
+    transparent 100%
+  );
+  animation: i2v-loader-progress 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* CSS fallback drone ------------------------------------------------------ */
+
+.i2v-loader__css-drone {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  animation: i2v-css-hover 3.2s ease-in-out infinite;
+}
+
+.i2v-loader__css-shadow {
+  position: absolute;
+  left: 12%;
+  bottom: 2%;
+  width: 76%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(23, 25, 27, 0.2) 0%,
+    rgba(23, 25, 27, 0.05) 58%,
+    transparent 78%
+  );
+  filter: blur(4px);
+}
+
+.i2v-loader__css-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  height: 8%;
+  border: 1px solid #b8c0c6;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f7f9fa 0%, #c9d0d5 100%);
+  box-shadow: 0 3px 6px rgba(30, 35, 40, 0.12);
+}
+
+.i2v-loader__css-arm.is-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.i2v-loader__css-arm.is-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.i2v-loader__css-rotor {
+  position: absolute;
+  z-index: 3;
+  width: 24%;
+  aspect-ratio: 1;
+  border: 2px solid #d71920;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 7px rgba(215, 25, 32, 0.5),
+    inset 0 0 5px rgba(215, 25, 32, 0.2);
+}
+
+.i2v-loader__css-rotor::before,
+.i2v-loader__css-rotor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72%;
+  height: 3px;
+  border-radius: 999px;
+  background: #3a4046;
+  transform: translate(-50%, -50%);
+  animation: i2v-css-spin 1.1s linear infinite;
+}
+
+.i2v-loader__css-rotor::after {
+  animation-name: i2v-css-spin-cross;
+}
+
+.i2v-loader__css-rotor.is-1 {
+  top: 7%;
+  left: 7%;
+}
+
+.i2v-loader__css-rotor.is-2 {
+  top: 7%;
+  right: 7%;
+}
+
+.i2v-loader__css-rotor.is-3 {
+  bottom: 7%;
+  left: 7%;
+}
+
+.i2v-loader__css-rotor.is-4 {
+  bottom: 7%;
+  right: 7%;
+}
+
+.i2v-loader__css-body {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  height: 34%;
+  overflow: hidden;
+  border: 1px solid #cfd5da;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #e7ebee 100%);
+  box-shadow: 0 7px 13px rgba(30, 35, 40, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+.i2v-loader__css-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 16%;
+  background: #d71920;
+}
+
+.i2v-loader__css-body img {
+  display: block;
+  width: 76%;
+  height: auto;
+  margin-top: 8%;
+}
+
+.i2v-loader__css-camera {
+  position: absolute;
+  z-index: 5;
+  top: 64%;
+  left: 50%;
+  width: 9%;
+  height: 11%;
+  border-radius: 50% 50% 45% 45%;
+  background: #20262c;
+  box-shadow: inset 0 -2px 2px rgba(215, 25, 32, 0.55);
+  transform: translateX(-50%);
+}
+
+.i2v-loader__css-camera::after {
+  content: "";
+  position: absolute;
+  right: 22%;
+  bottom: 18%;
+  left: 22%;
+  height: 18%;
+  border-radius: 999px;
+  background: #ff4a3d;
+}
+
+.i2v-loader__css-flame {
+  position: absolute;
+  z-index: 2;
+  width: 6%;
+  height: 12%;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, #ffd08a 0%, #ff5a1f 55%, transparent 100%);
+  filter: blur(0.4px);
+  animation: i2v-css-flame 0.42s ease-in-out infinite alternate;
+}
+
+.i2v-loader__css-flame.is-1 {
+  top: 29%;
+  left: 16%;
+}
+
+.i2v-loader__css-flame.is-2 {
+  top: 29%;
+  right: 16%;
+}
+
+.i2v-loader__css-flame.is-3 {
+  bottom: 24%;
+  left: 16%;
+}
+
+.i2v-loader__css-flame.is-4 {
+  right: 16%;
+  bottom: 24%;
+}
+
+@keyframes i2v-loader-stage {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes i2v-loader-dot {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes i2v-loader-progress {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes i2v-loader-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes i2v-css-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes i2v-css-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes i2v-css-spin-cross {
+  from {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(450deg);
+  }
+}
+
+@keyframes i2v-css-flame {
+  from {
+    opacity: 0.55;
+    transform: scaleY(0.75);
+  }
+  to {
+    opacity: 0.95;
+    transform: scaleY(1.15);
+  }
+}
+
+@media (max-width: 600px) {
+  .i2v-loader__drone {
+    width: 86px;
+  }
+
+  .i2v-loader__stage {
+    gap: 10px;
+    padding: 18px;
+  }
+
+  .i2v-loader__progress {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .i2v-loader,
+  .i2v-loader__stage,
+  .i2v-loader__ambient,
+  .i2v-loader__dot,
+  .i2v-loader__css-drone,
+  .i2v-loader__css-rotor::before,
+  .i2v-loader__css-rotor::after,
+  .i2v-loader__css-flame {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .i2v-loader__progress > span {
+    left: 0;
+    width: 62%;
+    animation: none;
+  }
+}

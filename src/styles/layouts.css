@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Layouts
+   ========================================================================== */
+
+/* Brand ------------------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand__logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand__logo--full {
+  height: 44px;
+  max-width: 190px;
+}
+
+.brand--sidebar {
+  align-items: center;
+}
+
+.brand__plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 9px;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+.brand__logo--mark {
+  height: 34px;
+  max-width: 46px;
+}
+
+.brand__descriptor {
+  max-width: 11ch;
+  color: var(--color-sidebar-muted);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* Public / candidate shell ------------------------------------------------ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HRMS shell -------------------------------------------------------------- */
+
+
+
+
+
+.hrms-nav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hrms-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hrms-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--header-height);
+  padding: 0 var(--space-6);
+  background: rgba(245, 245, 245, 0.94);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+}
+
+.hrms-header__menu {
+  display: none;
+}
+
+.hrms-header__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hrms-header__breadcrumb a {
+  color: var(--color-text-muted);
+}
+
+.hrms-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.hrms-content {
+  padding: var(--space-8) var(--space-6) var(--space-12);
+}
+
+
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  
+
+  
+
+  
+
+  
+
+  .hrms-header__menu {
+    display: inline-flex;
+  }
+
+  .hrms-header {
+    padding-inline: var(--space-4);
+  }
+
+  .hrms-content {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+}
+
+@media (max-width: 720px) {
+  
+
+  
+
+  
+
+  
+
+  .hrms-header__actions .badge {
+    display: none;
+  }
+
+  .brand__logo--full {
+    height: 38px;
+    max-width: 160px;
+  }
+}
