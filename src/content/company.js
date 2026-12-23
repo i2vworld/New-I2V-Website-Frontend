@@ -33,9 +33,17 @@ export const company = {
     'Hyderabad, Telangana 500104.',
   ],
   socials: [
-    { id: 'linkedin', label: 'LinkedIn', url: null },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/company/i2v-consulting/',
+    },
     { id: 'instagram', label: 'Instagram', url: null },
-    { id: 'facebook', label: 'Facebook', url: null },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      url: 'https://www.facebook.com/share/195Yd2ZSgd/',
+    },
     { id: 'youtube', label: 'YouTube', url: null },
   ],
 }

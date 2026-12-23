@@ -4,15 +4,36 @@ import { Reveal } from '../../components/public/Reveal'
 import { clientInsights, company } from '../../content/company'
 import { useReferenceMetadata } from '../../lib/useReferenceMetadata'
 
-const evidenceSlots = ['01', '02', '03']
+// Verified public client information from https://i2vworld.com/clients
+// (published partnership details and engagement highlights).
+const publishedClient = {
+  name: 'Bayer CropScience',
+  category: 'Strategic Agri Partner',
+  industry: 'Agri-input ecosystem',
+  summary:
+    'Bayer CropScience has been a valued client of I2V for nearly 10 years. Over this period, we have partnered across multiple seasons and projects to strengthen field execution, farmer engagement, and Go-To-Market initiatives.',
+  mandate:
+    'We are proud to continue this relationship in the current financial year, with a fresh project mandate that further deepens our collaboration in the agri-input ecosystem.',
+}
 
-const highlightAreas = [
-  'Go-to-market programmes',
-  'Managed field services',
-  'Capability building',
-  'Farmer engagement',
-  'Drone-enabled operations',
+const engagementHighlights = [
+  'Long-term partnership spanning ~10 years.',
+  'Field marketing and execution support.',
+  'Farmer and channel engagement programs.',
+  'New project awarded again this financial year.',
 ]
+
+const clientFocusAreas = [
+  'Agri-input ecosystem',
+  'Go-To-Market',
+  'Field execution',
+  'Farmer engagement',
+  'Channel engagement',
+  'Digital transformation',
+]
+
+const portfolioNote =
+  'More client stories and case studies will be added as we expand our portfolio of transformation and execution partnerships.'
 
 const footprint = [
   ['2015', 'FOUNDED'],
@@ -25,7 +46,7 @@ export default function ClientPage() {
   useReferenceMetadata({
     title: 'Client | i2v Consultancy',
     description:
-      'Explore i2v client relationships, client insights and the execution footprint behind our strategy-to-execution work.',
+      'Explore i2v client relationships, including our published partnership with Bayer CropScience, and the execution approach behind our work.',
   })
 
   return (
@@ -39,9 +60,9 @@ export default function ClientPage() {
               <em>field.</em>
             </h1>
             <p className="pg-lead">
-              {company.positioning} We work as an extension of client teams,
-              connecting strategy with the people, process and field discipline
-              required to deliver.
+              {company.positioning} Our client relationships are built on trust,
+              performance, and continuity — including nearly 10 years of
+              partnership with Bayer CropScience.
             </p>
             <div className="pg-actions">
               <Link className="ph-btn ph-red" to="/contact">
@@ -57,12 +78,12 @@ export default function ClientPage() {
           </div>
 
           <aside className="pg-client-note">
-            <p className="pg-eyebrow">CLIENT EVIDENCE</p>
+            <p className="pg-eyebrow">FEATURED PARTNERSHIP</p>
             <p>
-              Client names, logos, testimonials and outcomes are published only
-              after consent and internal approval.
+              Bayer CropScience has been a valued client of I2V for nearly 10
+              years, with a fresh project mandate in the current financial year.
             </p>
-            <span className="pg-status">Approval pending</span>
+            <span className="pg-status">Strategic Agri Partner</span>
           </aside>
         </div>
       </header>
@@ -77,16 +98,88 @@ export default function ClientPage() {
                   Trusted where <em>execution matters.</em>
                 </>
               }
-              description="This showcase is ready for approved client marks. No names or logos are displayed until publication approval and consent are confirmed."
+              description="We partner with leading organisations to drive Go-To-Market, execution, and digital transformation outcomes in the agri domain."
             />
-            <div className="pg-logo-wall" aria-label="Client logo placeholders">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="pg-logo-slot">
-                  <span>Client logo</span>
-                  <small>Approved mark pending</small>
+
+            <div className="pg-client-portfolio">
+              <article className="pg-client-card">
+                <div className="pg-client-card__top">
+                  <span className="pg-tag">CLIENT 01</span>
+                  <span className="pg-client-card__industry">
+                    {publishedClient.industry}
+                  </span>
                 </div>
-              ))}
+
+                <div className="pg-client-card__identity">
+                  <p className="pg-client-card__label">Featured Client</p>
+                  <h3 className="pg-client-card__name">
+                    {publishedClient.name}
+                  </h3>
+                  <p className="pg-client-card__category">
+                    {publishedClient.category}
+                  </p>
+                </div>
+
+                <div className="pg-client-card__body">
+                  <p className="pg-client-card__summary">
+                    {publishedClient.summary}
+                  </p>
+                  <p className="pg-client-card__summary">
+                    {publishedClient.mandate}
+                  </p>
+                </div>
+
+                <dl className="pg-client-card__facts">
+                  <div>
+                    <dt>Partnership</dt>
+                    <dd>Nearly 10 years</dd>
+                  </div>
+                  <div>
+                    <dt>Current financial year</dt>
+                    <dd>Fresh project mandate</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article className="pg-client-practice">
+                <span className="pg-tag">PARTNERSHIP APPROACH</span>
+                <h3 className="pg-client-practice__title">
+                  How We Work With Our Clients
+                </h3>
+                <p>
+                  Our client relationships are built on trust, performance, and
+                  continuity. We stay closely aligned with leadership goals
+                  while remaining deeply grounded in field realities.
+                </p>
+                <p>
+                  With every engagement, our focus is to move from idea to
+                  value — designing practical Go-To-Market approaches and
+                  ensuring on-ground execution delivers measurable results.
+                </p>
+                <ul className="pg-client-practice__list">
+                  <li>Long-term partnerships, not one-time projects.</li>
+                  <li>Clear metrics and visibility on field outcomes.</li>
+                  <li>
+                    Seamless coordination between client teams and our field
+                    force.
+                  </li>
+                </ul>
+                <div className="pg-client-practice__footer">
+                  <p>
+                    If you’d like to explore how we can partner with your
+                    organisation, we’d be happy to connect.
+                  </p>
+                  <Link
+                    className="ph-btn ph-red pg-client-practice__cta"
+                    to="/contact"
+                  >
+                    Talk to Us <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
             </div>
+
+            <p className="pg-client-portfolio__note">{portfolioNote}</p>
           </Reveal>
         </div>
       </section>
@@ -95,7 +188,7 @@ export default function ClientPage() {
         <div className="pg-shell pg-client-categories">
           <Reveal>
             <SectionHeading
-              eyebrow="CLIENT CATEGORIES"
+              eyebrow="CLIENT FOCUS"
               title={
                 <>
                   Agri-input and <em>allied industries.</em>
@@ -106,14 +199,14 @@ export default function ClientPage() {
           <Reveal className="pg-client-categories__body" delay={80}>
             <p>{company.focus}</p>
             <p>
-              Additional client categories will be listed only when verified
-              information is available for publication.
+              I2V’s published client work spans the agri-input ecosystem, with
+              Go-To-Market, execution, and digital transformation outcomes in
+              the agri domain.
             </p>
             <ul className="pg-chip-list pg-chip-list--static">
-              <li>Agri-input</li>
-              <li>Allied industries</li>
-              <li>Field-led distribution</li>
-              <li>Farmer-facing programmes</li>
+              {clientFocusAreas.map((area) => (
+                <li key={area}>{area}</li>
+              ))}
             </ul>
           </Reveal>
         </div>
@@ -129,7 +222,7 @@ export default function ClientPage() {
                   Practical perspectives from the <em>field.</em>
                 </>
               }
-              description="Approved i2v perspectives on market choices, last-mile execution and digital transformation."
+              description="I2V perspectives on market choices, last-mile execution and digital transformation."
             />
             <div className="pg-grid pg-grid--3">
               {clientInsights.map((insight) => (
@@ -147,64 +240,27 @@ export default function ClientPage() {
         </div>
       </section>
 
-      <section className="pg-section pg-section--cream">
-        <div className="pg-shell">
-          <Reveal>
-            <SectionHeading
-              eyebrow="CASE STUDIES"
-              title={
-                <>
-                  The evidence library is{' '}
-                  <em>ready for approved stories.</em>
-                </>
-              }
-              description="Client stories, challenges, solutions and outcomes will be published here only after client consent and internal approval."
-            />
-            <div className="pg-grid pg-grid--3">
-              {evidenceSlots.map((slot) => (
-                <article key={slot} className="pg-card pg-case-card">
-                  <span className="pg-tag">CASE {slot}</span>
-                  <h3 className="pg-card__title">Client story awaiting approval</h3>
-                  <dl className="pg-case-list">
-                    <div>
-                      <dt>Challenge</dt>
-                      <dd>Approved content required</dd>
-                    </div>
-                    <div>
-                      <dt>Approach</dt>
-                      <dd>Approved content required</dd>
-                    </div>
-                    <div>
-                      <dt>Outcome</dt>
-                      <dd>Verified result required</dd>
-                    </div>
-                  </dl>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="pg-section pg-section--dark pg-client-highlights">
         <div className="pg-shell">
           <Reveal>
             <SectionHeading
-              eyebrow="PROJECT HIGHLIGHTS"
+              eyebrow="ENGAGEMENT HIGHLIGHTS"
               title={
                 <>
-                  Execution domains, <em>ready for verified evidence.</em>
+                  A partnership measured across <em>seasons.</em>
                 </>
               }
               light
-              description="These are the engagement areas i2v works in. Client-specific project highlights and outcomes will be added only when approved."
+              description="Published highlights from I2V’s relationship with Bayer CropScience across field execution, farmer engagement, and Go-To-Market initiatives."
             />
-            <ul className="pg-highlight-list">
-              {highlightAreas.map((area, index) => (
-                <li key={area}>
+            <ul
+              className="pg-highlight-list pg-highlight-list--verified"
+              aria-label={`${publishedClient.name} engagement highlights`}
+            >
+              {engagementHighlights.map((highlight, index) => (
+                <li key={highlight}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
-                  <strong>{area}</strong>
-                  <em>Evidence pending</em>
+                  <strong>{highlight}</strong>
                 </li>
               ))}
             </ul>

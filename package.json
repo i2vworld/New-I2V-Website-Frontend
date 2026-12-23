@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "chatbot:start": "npm --prefix chatbot-backend start",
+    "chatbot:check": "npm --prefix chatbot-backend run check",
+    "chatbot:smoke": "npm --prefix chatbot-backend run foundry:smoke --",
+    "chatbot:sessions": "npm --prefix chatbot-backend run foundry:sessions"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

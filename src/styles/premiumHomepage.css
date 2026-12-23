@@ -692,6 +692,12 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 10px 30px -24px var(--ph-glow-strong);
+  font-family: Manrope, Inter, Arial, sans-serif;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -1181,22 +1187,35 @@
   animation: ph-hero-text-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.ph-site .ph-eyebrow,
+.ph-site .ph-section-tag {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  font-size: clamp(11px, 0.8vw, 12px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.ph-site .ph-section-tag.ph-light {
+  color: #ff4d52;
+}
+
 .ph-site .ph-hero .ph-eyebrow {
   margin-bottom: 18px;
-  font-family: Inter, Manrope, Arial, sans-serif;
-  font-size: clamp(11px, 0.95vw, 13px);
-  font-weight: 600;
-  letter-spacing: 0.18em;
 }
 
 .ph-site .ph-hero h1 {
   max-width: 620px;
   margin: 16px 0 20px;
   font-family: Manrope, Inter, Arial, sans-serif;
-  font-size: clamp(32px, 3.8vw, 56px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  font-size: clamp(30px, 3.8vw, 60px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
   text-wrap: balance;
 }
 
@@ -1206,7 +1225,8 @@
   font-family: Inter, Manrope, Arial, sans-serif;
   font-size: clamp(17px, 1.55vw, 22px);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
+  color: #eceeef;
   text-wrap: pretty;
 }
 
@@ -1216,14 +1236,16 @@
   margin: 0;
   font-family: Inter, Manrope, Arial, sans-serif;
   font-size: clamp(14px, 1.2vw, 16px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.65;
+  color: #b8bec3;
   text-wrap: pretty;
 }
 
 .ph-site .ph-hero h1 em {
-  font-style: italic;
-  margin-right: 0.1em;
+  margin-right: 0;
+  color: var(--red);
+  font-style: normal;
 }
 
 .ph-site .ph-hero-nowrap {
@@ -1263,6 +1285,9 @@
 }
 
 .ph-site .ph-hero .ph-actions .ph-btn {
+  font-weight: 700;
+  letter-spacing: 0.0588em;
+  justify-content: center;
   transition:
     transform 0.3s ease,
     background-color 0.3s ease,
@@ -1759,5 +1784,155 @@
     .ph-hero-slide.is-active
     .ph-hero-slide__image {
     transform: none;
+  }
+}
+
+/* Homepage typography hierarchy -------------------------------------------- */
+
+.ph-site .ph-gap h2,
+.ph-site .ph-services > h2,
+.ph-site .ph-journey > h2,
+.ph-site .ph-why h2,
+.ph-site .ph-insights > h2,
+.ph-site .ph-about h2,
+.ph-site .ph-phygital > h2,
+.ph-site .ph-triangle-copy h2,
+.ph-site .ph-final-cta h2 {
+  font-family: Manrope, Inter, Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ph-site .ph-phygital > h2,
+.ph-site .ph-final-cta h2 {
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.ph-site .ph-main h2 em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.ph-site .ph-main h3 {
+  font-family: Manrope, Inter, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ph-site .ph-world h3 {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.ph-site .ph-service-nav button {
+  font-family: Manrope, Inter, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.ph-site .ph-gap-grid p,
+.ph-site .ph-service-detail > p,
+.ph-site .ph-steps p,
+.ph-site .ph-triangle-copy p,
+.ph-site .ph-about p,
+.ph-site .ph-cards p,
+.ph-site .ph-final-cta p {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+}
+
+.ph-site .ph-gap-grid strong {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.ph-site .ph-proof strong,
+.ph-site .ph-mini-proof b {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.ph-site .ph-proof span,
+.ph-site .ph-why-list span,
+.ph-site .ph-cards span,
+.ph-site .ph-mini-proof small,
+.ph-site .ph-final-cta > span,
+.ph-site .ph-impact,
+.ph-site .ph-bridge {
+  font-family: Inter, Manrope, Arial, sans-serif;
+  font-weight: 600;
+}
+
+.ph-site .ph-final-cta > span {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Hero text space reservation --------------------------------------------- */
+/* Reserves the tallest hero copy set so heading lengths never move the
+   supporting text, buttons or slider between slides. */
+
+.ph-site .ph-hero-copy__text {
+  min-height: clamp(410px, calc(222.6px + 13vw), 430px);
+}
+
+@media (max-width: 1439px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: clamp(334px, calc(81px + 23vw), 412px);
+  }
+}
+
+@media (max-width: 1099px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: clamp(303px, calc(167.5px + 15vw), 334px);
+  }
+}
+
+@media (max-width: 900px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: clamp(202px, calc(143px + 7.5vw), 211px);
+  }
+}
+
+@media (max-width: 577px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 228px;
+  }
+}
+
+@media (max-width: 562px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 257px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 247px;
+  }
+}
+
+@media (max-width: 427px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 276px;
+  }
+}
+
+@media (max-width: 372px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 302px;
+  }
+}
+
+@media (max-width: 328px) {
+  .ph-site .ph-hero-copy__text {
+    min-height: 331px;
   }
 }

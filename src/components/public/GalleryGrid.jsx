@@ -5,6 +5,10 @@ function layoutClass(index, total) {
     return ' is-feature is-solo'
   }
 
+  if (total === 2) {
+    return ' is-half'
+  }
+
   if (total === 3) {
     return index === 0
       ? ' is-feature is-feature--three'

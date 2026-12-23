@@ -10,7 +10,7 @@ import {
   executionApproach,
   serviceCategories,
 } from '../../content/company'
-import { frameworkImage, galleryImages } from '../../content/companyMedia'
+import { frameworkImage, aboutGalleryImages } from '../../content/companyMedia'
 import { useReferenceMetadata } from '../../lib/useReferenceMetadata'
 
 const facts = [
@@ -77,48 +77,50 @@ export default function AboutPage() {
               }
               description="Approved photographs from our teams, field operations and technology. Select an image to open the gallery."
             />
-            <GalleryGrid images={galleryImages} />
+            <GalleryGrid images={aboutGalleryImages} />
           </Reveal>
         </div>
       </section>
 
       <section className="pg-section pg-section--cream">
         <div className="pg-shell pg-story">
-          <Reveal className="pg-story__heading">
-            <SectionHeading
-              eyebrow="ABOUT I2V"
-              title={
-                <>
-                  Strategy is only the beginning.{' '}
-                  <em>Execution is where value is created.</em>
-                </>
-              }
-            />
-          </Reveal>
+          <div className="pg-story__content">
+            <Reveal className="pg-story__heading">
+              <SectionHeading
+                eyebrow="ABOUT I2V"
+                title={
+                  <>
+                    Strategy is only the beginning.{' '}
+                    <em>Execution is where value is created.</em>
+                  </>
+                }
+              />
+            </Reveal>
 
-          <Reveal className="pg-story__body" delay={80}>
-            <p className="pg-story__lead">
-              {company.focus} We help agri-businesses make sharper market
-              choices, build stronger execution capabilities and create
-              measurable impact.
-            </p>
-            <p>
-              {company.positioning} Our work connects strategy, people,
-              process, technology and on-ground governance so the original
-              business intent survives all the way to the last mile.
-            </p>
+            <Reveal className="pg-story__body" delay={80}>
+              <p className="pg-story__lead">
+                {company.focus} We help agri-businesses make sharper market
+                choices, build stronger execution capabilities and create
+                measurable impact.
+              </p>
+              <p>
+                {company.positioning} Our work connects strategy, people,
+                process, technology and on-ground governance so the original
+                business intent survives all the way to the last mile.
+              </p>
 
-            <ul className="pg-check-list">
-              {storyPoints.map((point) => (
-                <li key={point}>
-                  <span className="pg-check-list__icon" aria-hidden="true">
-                    <Check />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+              <ul className="pg-check-list">
+                {storyPoints.map((point) => (
+                  <li key={point}>
+                    <span className="pg-check-list__icon" aria-hidden="true">
+                      <Check />
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
 
           <Reveal className="pg-story__figure" delay={120}>
             <figure className="pg-figure">

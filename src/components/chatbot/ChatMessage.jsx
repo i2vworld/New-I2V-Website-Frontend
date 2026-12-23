@@ -3,6 +3,22 @@ import { TypingIndicator } from './TypingIndicator'
 const MESSAGE_TOKEN_PATTERN =
   /\[([^\]\n]{1,160})\]\((https:\/\/(?:www\.)?i2vworld\.com(?:\/[^\s)]*)?)\)|(https:\/\/(?:www\.)?i2vworld\.com(?:\/[^\s<>"']*)?)/gi
 
+/**
+ * File Search occasionally returns internal citation markers alongside the
+ * answer. Strip those markers (complete or partially streamed) without
+ * touching normal text, Markdown links, or approved i2vworld.com URLs.
+ */
+const CITATION_ARTIFACT_PATTERN =
+  /【(?:\d+:\d+(?:-\d+)?†[^】\n]*(?:】|$)|[^】\n]*(?:†|\.md)(?:】|$))/g
+const PARTIAL_CITATION_PATTERN =
+  /\s*(?:【(?:\d+(?::\d*(?:-\d*)?(?:†[^】\n]*)?)?)?|【)$/
+
+export function stripCitationArtifacts(content) {
+  return String(content ?? '')
+    .replace(CITATION_ARTIFACT_PATTERN, '')
+    .replace(PARTIAL_CITATION_PATTERN, '')
+}
+
 function isApprovedUrl(value) {
   try {
     const parsed = new URL(value)
@@ -33,7 +49,7 @@ function splitTrailingPunctuation(value) {
  * i2vworld.com hosts become clickable; raw HTML is never injected.
  */
 export function renderMessageContent(content) {
-  const text = String(content ?? '')
+  const text = stripCitationArtifacts(content)
   const nodes = []
   let lastIndex = 0
   let key = 0
@@ -107,7 +123,8 @@ export function ChatMessage({ message }) {
   } = message || {}
 
   const isUser = role === 'user'
-  const hasText = typeof content === 'string' && content.length > 0
+  const visibleContent = isUser ? content : stripCitationArtifacts(content)
+  const hasText = typeof visibleContent === 'string' && visibleContent.length > 0
   const roleClass = isUser ? 'user' : 'assistant'
   const stateClasses = [
     pending ? 'is-pending' : '',
@@ -128,7 +145,7 @@ export function ChatMessage({ message }) {
         {pending ? <TypingIndicator /> : null}
         {hasText ? (
           <span className="i2v-chat__text">
-            {renderMessageContent(content)}
+            {renderMessageContent(visibleContent)}
           </span>
         ) : null}
         {streaming && hasText ? (

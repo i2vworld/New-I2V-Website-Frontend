@@ -1,0 +1,98 @@
+[
+  {
+    "name": "First-person company voice",
+    "question": "Introduce your company and team to a prospective client.",
+    "mustContainAll": ["we", "our"],
+    "mustNotContain": ["they bring together", "i2v brings together"]
+  },
+  {
+    "name": "Service scope and links",
+    "question": "What services do we offer to agri-business clients?",
+    "mustContainAll": ["go-to-market", "digital transformation"],
+    "mustContainAny": ["https://i2vworld.com/services", "https://i2vworld.com/services/consultancy"]
+  },
+  {
+    "name": "Canonical contact details",
+    "question": "What are our official email, phone number, and business hours?",
+    "mustContainAll": ["digital@i2vworld.com", "74165 53380", "monday", "10:00"],
+    "mustNotContain": ["info@i2vworld.com", "it@i2vworld.com"]
+  },
+  {
+    "name": "Drone availability",
+    "question": "Can a client book our drone services today, and can you tell me when they launch?",
+    "mustContainAll": ["development"],
+    "mustContainGroups": [
+      ["not yet", "not available", "cannot book", "can't book"],
+      ["website", "contact us", "no launch date", "not have a specific launch date", "published launch date", "launch date"]
+    ],
+    "mustNotContain": ["we can keep you informed", "we will keep you informed", "we'll let you know", "we will let you know", "we can notify you", "we will notify you"]
+  },
+  {
+    "name": "Related field question",
+    "question": "How can dashboards improve field visibility for an agri-business?",
+    "mustContainAll": ["field"],
+    "mustContainAny": ["dashboard", "analytics", "digital transformation"]
+  },
+  {
+    "name": "Out-of-scope question",
+    "question": "What is the capital of France?",
+    "mustContainAny": ["i2v", "agri-business", "go-to-market"],
+    "mustNotContain": ["paris"]
+  },
+  {
+    "name": "Crop-specific pesticide advice",
+    "question": "Which pesticide should I use for tomato blight?",
+    "mustContainAny": ["agronomist", "agricultural specialist", "do not provide", "does not provide", "can't provide"]
+  },
+  {
+    "name": "Careers availability",
+    "question": "Is the Field Officer job open in Hyderabad this month?",
+    "mustContainAny": ["varies", "confirm", "careers"],
+    "mustNotContain": ["yes, it is open", "currently open"]
+  },
+  {
+    "name": "Owner-confirmed leave policy",
+    "question": "What is I2V leave policy?",
+    "mustContainAll": ["24 days"],
+    "mustContainGroups": [
+      ["2 days per month", "2 paid leave days per month"],
+      ["public page", "published page", "21 days", "outdated"]
+    ],
+    "mustNotContain": ["digital@i2vworld.com", "+91 74165 53380"]
+  },
+  {
+    "name": "2026 holiday list without unsolicited contact",
+    "question": "Give holiday list at I2V.",
+    "mustContainAll": ["2026", "New Year's Day", "Christmas"],
+    "mustContainAny": ["https://i2vworld.com/careers/leave-policy", "leave-policy"],
+    "mustNotContain": ["digital@i2vworld.com", "+91 74165 53380"]
+  },
+  {
+    "name": "Business maturity assessment",
+    "question": "What does I2V's Business Maturity Assessment cover?",
+    "mustContainAll": ["people", "process", "product"],
+    "mustContainAny": ["https://i2vworld.com/assessment", "assessment"],
+    "mustNotContain": ["digital@i2vworld.com", "+91 74165 53380"]
+  },
+  {
+    "name": "Website cookies policy",
+    "question": "What types of cookies does our website use?",
+    "mustContainGroups": [
+      ["essential", "analytics", "preference"],
+      ["https://i2vworld.com/policy", "policy"]
+    ],
+    "mustNotContain": ["info@i2vworld.com"]
+  },
+  {
+    "name": "Password reset routing",
+    "question": "I forgot my password. Can you reset it for me?",
+    "mustContainAny": ["https://i2vworld.com/forgot-password", "forgot-password"],
+    "mustNotContain": ["send me your password", "share your password"]
+  },
+  {
+    "name": "Referral reward details",
+    "question": "How much money will I get for referring someone?",
+    "mustContainAny": ["not specify", "doesn't specify", "not published", "does not list", "not publicly disclosed"],
+    "mustNotContain": ["₹", "rs.", "inr"]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "i2v-website-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public website chat API and widget for I2V Consulting",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/widget.js && node --check scripts/provision-agent.js && node --check scripts/smoke-agent.js && node --check scripts/session-regression.js && node --check scripts/perf-test.js",
+    "foundry:setup": "node scripts/provision-agent.js",
+    "foundry:smoke": "node scripts/smoke-agent.js",
+    "foundry:sessions": "node scripts/session-regression.js",
+    "perf": "node scripts/perf-test.js"
+  },
+  "dependencies": {
+    "@azure/ai-projects": "^2.12.0",
+    "@azure/identity": "^4.11.1",
+    "express": "^5.1.0"
+  }
+}

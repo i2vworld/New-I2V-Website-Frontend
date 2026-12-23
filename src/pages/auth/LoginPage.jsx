@@ -99,6 +99,10 @@ export default function LoginPage() {
               Let&apos;s Get to Work.
             </span>
           </h1>
+          <p className="login-brand-panel__description">
+            Building smart solutions through technology, innovation, and
+            digital transformation.
+          </p>
         </div>
 
         <p className="login-brand-panel__footer">

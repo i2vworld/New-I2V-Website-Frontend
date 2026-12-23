@@ -1,4 +1,12 @@
 import { heroSlides } from './heroSlides'
+import farmerProductDemonstration from '../assets/about/gallery/farmer-product-demonstration.png'
+import farmerProductShowcase from '../assets/about/gallery/farmer-product-showcase.png'
+import farmerFieldMeeting from '../assets/about/gallery/farmer-field-meeting.png'
+import mulchedFieldDemonstration from '../assets/about/gallery/mulched-field-demonstration.png'
+import agriInputRetailerCounter from '../assets/about/gallery/agri-input-retailer-counter.png'
+import retailStoreCustomerEngagement from '../assets/about/gallery/retail-store-customer-engagement.png'
+import villageFarmerAwarenessSession from '../assets/about/gallery/village-farmer-awareness-session.png'
+import fieldTeamPlanningMeeting from '../assets/about/gallery/field-team-planning-meeting.png'
 
 /**
  * The five-person i2vTeam photograph is the homepage hero image. It is kept
@@ -25,6 +33,64 @@ export const galleryImages = heroSlides
     alt: slide.alt,
     category: galleryCategories[slide.id] ?? 'Field Operations',
   }))
+
+/**
+ * About Us gallery: the existing field photographs plus the approved
+ * "Enhanced" field, farmer-engagement, retail and team photographs. Kept
+ * separate from galleryImages so the Careers "Life at i2v" gallery is
+ * unchanged.
+ */
+export const aboutGalleryImages = [
+  ...galleryImages,
+  {
+    id: 'farmer-product-demonstration',
+    src: farmerProductDemonstration,
+    alt: 'Farmers and field team reviewing crop product information in a field',
+    category: 'Field Operations',
+  },
+  {
+    id: 'farmer-product-showcase',
+    src: farmerProductShowcase,
+    alt: 'Farmer displaying crop products in a field',
+    category: 'Field Operations',
+  },
+  {
+    id: 'farmer-field-meeting',
+    src: farmerFieldMeeting,
+    alt: 'Group of farmers gathered for a field meeting',
+    category: 'Farmer Engagement',
+  },
+  {
+    id: 'mulched-field-demonstration',
+    src: mulchedFieldDemonstration,
+    alt: 'Field team member at a mulched crop demonstration plot',
+    category: 'Field Operations',
+  },
+  {
+    id: 'agri-input-retailer-counter',
+    src: agriInputRetailerCounter,
+    alt: 'Agri-input retailer counter with staff reviewing product stock and records',
+    category: 'Retail & Channel',
+  },
+  {
+    id: 'retail-store-customer-engagement',
+    src: retailStoreCustomerEngagement,
+    alt: 'Farmers and retailer staff at an agri-input store counter',
+    category: 'Retail & Channel',
+  },
+  {
+    id: 'village-farmer-awareness-session',
+    src: villageFarmerAwarenessSession,
+    alt: 'Village awareness session with a presenter and seated farmers',
+    category: 'Farmer Engagement',
+  },
+  {
+    id: 'field-team-planning-meeting',
+    src: fieldTeamPlanningMeeting,
+    alt: 'I2V team and field staff in an indoor planning meeting',
+    category: 'Teams',
+  },
+]
 
 const slideById = (id) => heroSlides.find((slide) => slide.id === id)?.src
 

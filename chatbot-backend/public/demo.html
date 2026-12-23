@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#176b4d">
+    <title>I2V Website Assistant — Local Preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17231d;
+        background: #f5f8f6;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      .site-header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px max(24px, calc((100vw - 1080px) / 2));
+        background: white; border-bottom: 1px solid #e1e9e3;
+      }
+      .brand { color: #176b4d; font-size: 19px; font-weight: 800; letter-spacing: .04em; }
+      .preview-tag {
+        padding: 6px 10px; border-radius: 999px; background: #e7f2eb;
+        color: #176b4d; font-size: 12px; font-weight: 700;
+      }
+      main { width: min(100% - 40px, 1000px); margin: 52px auto; }
+      .hero {
+        padding: clamp(28px, 6vw, 64px); border-radius: 24px;
+        color: white; background: linear-gradient(125deg, #15583f, #27845f);
+      }
+      .eyebrow { margin: 0 0 14px; color: #ccebd8; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { max-width: 700px; margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.05; letter-spacing: -.035em; }
+      .hero p:last-child { max-width: 680px; margin: 20px 0 0; color: #eef8f1; font-size: 17px; line-height: 1.65; }
+      .content-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; margin-top: 22px; }
+      .card { padding: 26px; border: 1px solid #e1e9e3; border-radius: 18px; background: white; }
+      h2 { margin: 0 0 14px; color: #1c3e2c; font-size: 20px; }
+      .services { display: grid; gap: 14px; }
+      .service { padding-left: 14px; border-left: 3px solid #65a982; }
+      .service h3 { margin: 0 0 4px; font-size: 15px; }
+      .service p, .contact p { margin: 0; color: #53635a; font-size: 14px; line-height: 1.55; }
+      .contact p + p { margin-top: 10px; }
+      a { color: #176b4d; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .test-note { margin-top: 20px; color: #697970; font-size: 13px; line-height: 1.55; }
+      @media (max-width: 700px) {
+        .site-header { padding: 16px 20px; }
+        main { width: min(100% - 28px, 1000px); margin: 24px auto; }
+        .content-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand" aria-label="I2V Consulting">I2V</div>
+      <div class="preview-tag">LOCAL CHAT PREVIEW</div>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Idea to Value. Execution with Impact.</p>
+        <h1>Practical strategy. Stronger execution.</h1>
+        <p>
+          I2V works with agri-businesses on go-to-market strategy, digital transformation,
+          field execution, and capability building. Open the chat to explore how we can help.
+        </p>
+      </section>
+      <div class="content-grid">
+        <section class="card">
+          <h2>How I2V can support your team</h2>
+          <div class="services">
+            <div class="service">
+              <h3>Go-to-Market strategy</h3>
+              <p>Segmentation, channel strategy, launch planning, field-force design, and performance tracking.</p>
+            </div>
+            <div class="service">
+              <h3>Digital transformation</h3>
+              <p>Field digitisation, dashboards, analytics, process improvement, and adoption support.</p>
+            </div>
+            <div class="service">
+              <h3>Execution and capability</h3>
+              <p>Staffing, field programs, ATL/BTL execution, training, and governance.</p>
+            </div>
+          </div>
+        </section>
+        <aside class="card contact">
+          <h2>Talk to I2V</h2>
+          <p>Email: <a href="mailto:digital@i2vworld.com">digital@i2vworld.com</a></p>
+          <p>Phone: <a href="tel:+917416553380">+91 74165 53380</a></p>
+          <p>Hours: Monday–Saturday, 10:00 AM–6:00 PM</p>
+          <p>Hyderabad, Telangana, India</p>
+          <p><a href="https://i2vworld.com/contact">Contact page</a></p>
+        </aside>
+      </div>
+      <p class="test-note">
+        Local preview only. Try asking about services, business hours, drone-service availability,
+        or how to contact I2V. Each tab keeps a separate Foundry conversation so replies can use
+        that chat’s history. Do not enter sensitive personal, farm, or client-confidential details.
+      </p>
+    </main>
+    <script src="/widget.js" defer></script>
+  </body>
+</html>
